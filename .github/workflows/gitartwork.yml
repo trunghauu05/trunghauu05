@@ -1,0 +1,28 @@
+on: 
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:  
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Make gitartwork SVG
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: jasineri/gitartwork@v1
+        with:
+           user_name: trunghauu05
+           text: TRUNGHAU
+      - name: Remove gitartwork footer
+        run: |
+          perl -0pi -e 's|<a href="https://github.com/jasineri/gitartwork"><text x="24" y="139" font-size="0.6em" fill="blue">Get your own gitartwork on jasineri/gitartwork</text></a>||g' gitartwork.svg
+      - name: Set Git User
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: jasineri/simple-push-action@v1
